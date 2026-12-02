@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOYAGER | Lençóis Maranhenses em Santo Amaro do Maranhão</title>
+<meta name="description" content="Passeios nos Lençóis Maranhenses saindo de Santo Amaro do Maranhão: dunas, lagoas cristalinas, 4x4 e pôr do sol. Reserve sua aventura.">
+<meta property="og:title" content="VOYAGER | Descubra os Lençóis Maranhenses">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏜️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+<linearGradient id="lgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<path id="far" d="M0 470C180 400 360 430 540 455C720 480 860 390 1060 410C1230 428 1340 470 1440 440V800H0Z"/>
+<path id="mid" d="M0 560C200 490 420 560 640 530C860 500 1000 440 1200 490C1320 520 1400 540 1440 530V800H0Z"/>
+<path id="lag" d="M380 640C480 610 700 600 860 622C960 636 930 668 820 678C660 692 450 684 380 640Z"/>
+<path id="near" d="M0 700C240 640 520 730 780 690C1000 655 1200 620 1440 680V800H0Z"/>
+<path id="rip" d="M0 735C240 680 520 770 780 728C1000 695 1200 662 1440 718M0 765C260 715 540 795 800 758C1020 728 1220 700 1440 745"/>
+<path id="front" d="M0 790C320 735 620 795 940 765C1160 745 1320 750 1440 775V800H0Z"/>
+<symbol id="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+<use href="#far" class="f1"/><use href="#far" fill="url(#sh)"/><use href="#far" class="rim"/>
+<use href="#mid" class="f2"/><use href="#mid" fill="url(#sh)"/><use href="#mid" class="rim"/>
+<use href="#lag" class="lg"/><use href="#lag" fill="url(#lgs)"/>
+<use href="#near" class="f3"/><use href="#near" fill="url(#sh)"/><use href="#near" class="rim"/><use href="#rip" class="rip"/>
+<use href="#front" class="f4"/>
+</symbol></defs></svg>
+<div class="progress" id="progress"></div>
+
+<header class="header" id="header">
+  <div class="header__in">
+    <a href="#home" class="logo" aria-label="Voyager início">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f08a3c" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><circle cx="12" cy="12" r="3" fill="#f08a3c"/></svg>
+      <span>VOYAGER</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#home" class="active">Início</a>
+      <a href="#journeys">Passeios</a>
+      <a href="#beyond">Experiência</a>
+      <a href="#contact">Contato</a>
+    </nav>
+    <div class="header__r">
+      <form class="search" id="search" role="search"><input type="search" placeholder="Buscar passeio..." aria-label="Buscar"></form>
+      <button class="icon-btn" id="searchBtn" aria-label="Abrir busca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero__bg t0" id="heroBg">
+    <div class="slide th t0 on" style="--sx:70%;--sy:40%"></div>
+    <div class="slide th t1" style="--sx:25%;--sy:30%"></div>
+    <div class="slide th t2" style="--sx:60%;--sy:42%"></div>
+    <svg class="dunes" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="L L1"><use href="#far" class="f1"/><use href="#far" fill="url(#sh)"/><use href="#far" class="rim"/></g>
+      <g class="L L2"><use href="#mid" class="f2"/><use href="#mid" fill="url(#sh)"/><use href="#mid" class="rim"/></g>
+      <g class="L L3"><use href="#lag" class="lg"/><use href="#lag" fill="url(#lgs)"/></g>
+      <g class="L L4"><use href="#near" class="f3"/><use href="#near" fill="url(#sh)"/><use href="#near" class="rim"/><use href="#rip" class="rip"/></g>
+      <g class="L L5"><use href="#front" class="f4"/></g>
+    </svg>
+  </div>
+  <canvas id="sand" aria-hidden="true"></canvas>
+  <div class="hero__shade"></div>
+
+  <div class="wrap hero__content">
+    <h1 class="hero__title"><span class="mask"><span>Lençóis</span></span><span class="mask"><span>Maranhenses</span></span></h1>
+    <p class="hero__sub">Santo Amaro do Maranhão:<br>dunas infinitas e lagoas cristalinas</p>
+    <div class="hero__cta">
+      <a href="#contact" class="btn">Reservar minha aventura</a>
+      <a href="#journeys" class="btn btn--ghost">Ver passeios</a>
+    </div>
+    <ol class="side" id="side" aria-label="Destaques">
+      <li class="on"><button>Dunas <b>03</b></button></li>
+      <li><button>Lagoas <b>04</b></button></li>
+      <li><button>Vilarejos <b>05</b></button></li>
+    </ol>
+  </div>
+
+  <div class="wrap feats">
+    <a href="#journeys" class="feat"><h3>Dunas ao pôr do sol</h3><p>Caminhadas guiadas no horário dourado.</p><span>Saiba mais →</span></a>
+    <a href="#journeys" class="feat"><h3>Lagoas cristalinas</h3><p>Banho nas lagoas entre as dunas.</p><span>Saiba mais →</span></a>
+    <a href="#journeys" class="feat"><h3>Vida local</h3><p>Comunidades e sabores de Santo Amaro.</p><span>Saiba mais →</span></a>
+  </div>
+</section>
+
+<section class="journeys" id="journeys">
+  <div class="wrap">
+    <p class="eyebrow">Crie memórias inesquecíveis</p>
+    <h2>Principais passeios</h2>
+    <div class="track" id="track">
+      <article class="card th t1" style="--sx:70%;--sy:22%"><svg class="art" aria-hidden="true"><use href="#scene" width="100%" height="100%"/></svg><img loading="lazy" alt="Lagoa Bonita entre as dunas" src="img/lagoa-bonita.jpg" onerror="this.remove()"><div class="card__b"><h3>Lagoa Bonita</h3><p>Mergulhe em águas azul-turquesa.</p><small>1 dia · ★ 4.9 · a partir de R$ 350</small><a href="#contact" class="btn btn--sm">Reservar</a></div></article>
+      <article class="card th t1" style="--sx:30%;--sy:26%"><svg class="art" aria-hidden="true"><use href="#scene" width="100%" height="100%"/></svg><img loading="lazy" alt="Lagoa da Betânia" src="img/lagoa-betania.jpg" onerror="this.remove()"><div class="card__b"><h3>Lagoa da Betânia</h3><p>Silêncio e dunas a perder de vista.</p><small>1 dia · ★ 4.8 · a partir de R$ 320</small><a href="#contact" class="btn btn--sm">Reservar</a></div></article>
+      <article class="card th t0" style="--sx:72%;--sy:30%"><svg class="art" aria-hidden="true"><use href="#scene" width="100%" height="100%"/></svg><img loading="lazy" alt="Passeio 4x4 nas dunas" src="img/4x4-dunas.jpg" onerror="this.remove()"><div class="card__b"><h3>Aventura 4x4</h3><p>Atravesse as dunas em um 4x4.</p><small>1 dia · ★ 4.9 · a partir de R$ 450</small><a href="#contact" class="btn btn--sm">Reservar</a></div></article>
+      <article class="card th t3" style="--sx:55%;--sy:34%"><svg class="art" aria-hidden="true"><use href="#scene" width="100%" height="100%"/></svg><img loading="lazy" alt="Pôr do sol nas dunas" src="img/por-do-sol.jpg" onerror="this.remove()"><div class="card__b"><h3>Pôr do sol</h3><p>O céu em fogo sobre as dunas.</p><small>Meio dia · ★ 5.0 · a partir de R$ 220</small><a href="#contact" class="btn btn--sm">Reservar</a></div></article>
+    </div>
+    <div class="ctrl"><button id="prev" aria-label="Anterior">←</button><div class="bar"><i id="barFill"></i></div><button id="next" aria-label="Próximo">→</button></div>
+  </div>
+</section>
+
+<section class="beyond th t3" id="beyond" style="--sx:72%;--sy:34%">
+  <svg class="art beyond__art" aria-hidden="true"><use href="#scene" width="100%" height="100%"/></svg>
+  <div class="wrap beyond__in">
+    <h2>Uma viagem além<br>do comum</h2>
+    <button class="play" id="playBtn"><span>▶</span> Assistir vídeo</button>
+    <p class="beyond__t">Sinta o silêncio das dunas, o frescor das lagoas e a hospitalidade de Santo Amaro do Maranhão.</p>
+    <div class="beyond__imgs">
+      <div class="ph th t1" style="--sx:30%;--sy:30%"><svg class="art" aria-hidden="true"><use href="#scene" width="100%" height="100%"/></svg><img loading="lazy" alt="Dunas e lagoa" src="img/dunas.jpg" onerror="this.remove()"></div>
+      <div class="ph th t0" style="--sx:70%;--sy:30%"><svg class="art" aria-hidden="true"><use href="#scene" width="100%" height="100%"/></svg><img loading="lazy" alt="Comunidade local" src="img/comunidade.jpg" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap" id="contact">
+    <h2>Reserve sua aventura</h2>
+    <form id="form" novalidate>
+      <input name="nome" placeholder="Nome" required>
+      <input name="email" type="email" placeholder="E-mail" required>
+      <input name="tel" placeholder="Telefone / WhatsApp" required>
+      <select name="destino" aria-label="Passeio"><option>Lagoa Bonita</option><option>Lagoa da Betânia</option><option>Aventura 4x4</option><option>Pôr do sol nas dunas</option></select>
+      <textarea name="msg" rows="3" placeholder="Mensagem (datas, nº de pessoas)"></textarea>
+      <button class="btn" type="submit">Enviar pedido</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap"><span>© 2026 VOYAGER · Santo Amaro do Maranhão, MA. Todos os direitos reservados.</span></div></footer>
+
+<a class="wa" href="https://wa.me/5598999999999?text=Quero%20conhecer%20os%20passeios%20nos%20Len%C3%A7%C3%B3is%20Maranhenses" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="modal__box"><button id="close" aria-label="Fechar">✕</button><iframe id="yt" title="Vídeo Lençóis Maranhenses" allow="autoplay; encrypted-media" allowfullscreen></iframe></div></div>
+<script src="script.js"></script>
+</body>
+</html>
